@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Management System</title>
+    <link rel="stylesheet" href="college management system.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>CMS Portal</h2>
+    <p class="admin">Admin Dashboard</p>
+
+    <button onclick="showSection('dashboard')">Dashboard</button>
+    <button onclick="showSection('students')">Students</button>
+    <button onclick="showSection('faculty')">Faculty</button>
+    <button onclick="showSection('courses')">Courses</button>
+    <button onclick="showSection('attendance')">Attendance</button>
+    <button onclick="showSection('fees')">Fees</button>
+    <button onclick="showSection('notices')">Notices</button>
+</div>
+
+<div class="main">
+    <header>
+        <h1>College Management System</h1>
+        <p>Welcome, Administrator</p>
+    </header>
+
+    <section id="dashboard" class="section">
+        <h2>Dashboard</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>Total Students</h3>
+                <p id="studentCount">0</p>
+            </div>
+            <div class="card">
+                <h3>Total Faculty</h3>
+                <p id="facultyCount">0</p>
+            </div>
+            <div class="card">
+                <h3>Total Courses</h3>
+                <p id="courseCount">0</p>
+            </div>
+        </div>
+        <div class="panel">
+            <h3>Welcome to College Management System</h3>
+            <p>Manage students, faculty, courses, attendance, fees and notices from one place.</p>
+        </div>
+    </section>
+
+    <section id="students" class="section hidden">
+        <h2>Student Management</h2>
+        <div class="panel">
+            <input id="studentName" placeholder="Student Name">
+            <input id="studentRoll" placeholder="Roll Number">
+            <input id="studentCourse" placeholder="Course">
+            <input id="studentEmail" type="email" placeholder="Email">
+            <button class="add" onclick="addStudent()">Add Student</button>
+        </div>
+        <div class="panel">
+            <input id="studentSearch" placeholder="Search student..." oninput="renderStudents()">
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Name</th><th>Roll No.</th><th>Course</th><th>Email</th><th>Action</th></tr>
+                    </thead>
+                    <tbody id="studentTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="faculty" class="section hidden">
+        <h2>Faculty Management</h2>
+        <div class="panel">
+            <input id="facultyName" placeholder="Faculty Name">
+            <input id="facultyDept" placeholder="Department">
+            <input id="facultyEmail" type="email" placeholder="Email">
+            <button class="add" onclick="addFaculty()">Add Faculty</button>
+        </div>
+        <div class="panel table-wrap">
+            <table>
+                <thead><tr><th>Name</th><th>Department</th><th>Email</th><th>Action</th></tr></thead>
+                <tbody id="facultyTable"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="courses" class="section hidden">
+        <h2>Course Management</h2>
+        <div class="panel">
+            <input id="courseName" placeholder="Course Name">
+            <input id="courseCode" placeholder="Course Code">
+            <input id="courseDuration" placeholder="Duration">
+            <button class="add" onclick="addCourse()">Add Course</button>
+        </div>
+        <div class="panel table-wrap">
+            <table>
+                <thead><tr><th>Course</th><th>Code</th><th>Duration</th><th>Action</th></tr></thead>
+                <tbody id="courseTable"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="attendance" class="section hidden">
+        <h2>Attendance Management</h2>
+        <div class="panel">
+            <input id="attRoll" placeholder="Student Roll Number">
+            <input id="attDate" type="date">
+            <select id="attStatus">
+                <option value="Present">Present</option>
+                <option value="Absent">Absent</option>
+            </select>
+            <button class="add" onclick="addAttendance()">Save Attendance</button>
+        </div>
+        <div class="panel table-wrap">
+            <table>
+                <thead><tr><th>Roll No.</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody id="attendanceTable"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="fees" class="section hidden">
+        <h2>Fees Management</h2>
+        <div class="panel">
+            <input id="feeRoll" placeholder="Student Roll Number">
+            <input id="feeAmount" type="number" min="0" placeholder="Fee Amount">
+            <select id="feeStatus">
+                <option value="Paid">Paid</option>
+                <option value="Pending">Pending</option>
+            </select>
+            <button class="add" onclick="addFee()">Save Fee</button>
+        </div>
+        <div class="panel table-wrap">
+            <table>
+                <thead><tr><th>Roll No.</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody id="feesTable"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="notices" class="section hidden">
+        <h2>Notice Board</h2>
+        <div class="panel">
+            <textarea id="noticeText" placeholder="Write a new notice..."></textarea>
+            <button class="add" onclick="addNotice()">Publish Notice</button>
+            <div id="noticeList"></div>
+        </div>
+    </section>
+</div>
+
+<script src="college management system.js"></script>
+</body>
+</html>
+
+  
